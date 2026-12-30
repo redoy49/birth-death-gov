@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>জন্ম ও মৃত্যু নিবন্ধন তথ্য ব্যবস্থা (BDRIS) | গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-orbs" aria-hidden="true">
+    <span class="orb orb--emerald"></span>
+    <span class="orb orb--rose"></span>
+  </div>
+  <a class="skip-link" href="#main-content">মূল বিষয়বস্তুতে যান</a>
+
+  <!-- Accessibility & Government Utility Bar -->
+  <div class="a11y-bar" role="region" aria-label="অ্যাক্সেসিবিলিটি ও সহায়তা বার">
+    <div class="container a11y-bar__inner">
+      <div class="a11y-bar__gov">
+        <span class="a11y-bar__dot" aria-hidden="true"></span>
+        <span>গণপ্রজাতন্ত্রী বাংলাদেশ সরকার · রেজিস্ট্রার জেনারেলের কার্যালয়</span>
+      </div>
+      <div class="a11y-controls">
+        <div class="a11y-group" role="group" aria-label="ফন্টের আকার পরিবর্তন">
+          <button class="a11y-btn" type="button" data-font-set="sm" aria-pressed="false" title="ছোট ফন্ট">A-</button>
+          <button class="a11y-btn" type="button" data-font-set="md" aria-pressed="true" title="স্বাভাবিক ফন্ট">A</button>
+          <button class="a11y-btn" type="button" data-font-set="lg" aria-pressed="false" title="বড় ফন্ট">A+</button>
+        </div>
+        <button class="a11y-btn" type="button" id="toggle-solid" aria-pressed="false" aria-label="সলিড মোড">
+          <i data-lucide="layers" style="width:14px;height:14px" aria-hidden="true"></i> সলিড<span class="a11y-label-long"> মোড</span>
+        </button>
+        <button class="a11y-btn" type="button" id="toggle-guide" aria-pressed="false" aria-label="রিডিং গাইড">
+          <i data-lucide="eye" style="width:14px;height:14px" aria-hidden="true"></i> <span class="a11y-label-long">রিডিং </span>গাইড
+        </button>
+        <button class="a11y-btn a11y-btn--lang" type="button" aria-label="ভাষা পরিবর্তন করুন">বাংলা<span class="lang-divider" aria-hidden="true"></span>EN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="BDRIS হোমপেজ">
+        <div class="brand__seal">
+          <img src="assets/bdris-logo.png" alt="রেজিস্ট্রার জেনারেলের কার্যালয়, জন্ম ও মৃত্যু নিবন্ধন সিল" width="44" height="44" />
+        </div>
+        <div class="brand__text">
+          <span class="brand__title">জন্ম ও মৃত্যু নিবন্ধন (BDRIS)</span>
+          <span class="brand__sub">স্থানীয় সরকার বিভাগ · বাংলাদেশ</span>
+        </div>
+        <span class="brand__short">BDRIS</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="প্রধান নেভিগেশন">
+        <a href="index.html" class="nav-link is-active">হোম</a>
+        <a href="#services" class="nav-link">জন্ম নিবন্ধন</a>
+        <a href="#services" class="nav-link">মৃত্যু নিবন্ধন</a>
+        <a href="#quick-verify" class="nav-link">যাচাই ও ট্র্যাক</a>
+        <a href="#fees-laws" class="nav-link">ফি ও নির্দেশিকা</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="application.html" class="btn btn--secondary btn--sm">
+          <i data-lucide="file-plus-2" style="width:15px;height:15px" aria-hidden="true"></i> নতুন আবেদন
+        </a>
+        <a href="#login" class="btn btn--ghost btn--sm">
+          <i data-lucide="log-in" style="width:15px;height:15px" aria-hidden="true"></i> অফিস লগইন
+        </a>
+        <button
+          class="mobile-toggle"
+          id="mobile-menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="মেনু খুলুন"
+        >
+          <i data-lucide="menu" style="width:18px;height:18px" aria-hidden="true"></i>
+          <span class="mobile-toggle__label">মেনু</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Single Unified Mobile Drawer with Accordions -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-label="মোবাইল নেভিগেশন">
+      <div class="mobile-accordion">
+        <button class="mobile-accordion__trigger" type="button" aria-expanded="true">
+          <span>জন্ম নিবন্ধন সেবাসমূহ</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+        <div class="mobile-accordion__panel is-open">
+          <a href="application.html" class="mobile-sublink">নতুন জন্ম নিবন্ধন আবেদন</a>
+          <a href="#services" class="mobile-sublink">তথ্য সংশোধনের আবেদন</a>
+          <a href="#quick-verify" class="mobile-sublink">আবেদনের বর্তমান অবস্থা</a>
+          <a href="#quick-verify" class="mobile-sublink">জন্ম সনদ যাচাই (e-Verify)</a>
+          <a href="#services" class="mobile-sublink">আবেদন পত্র প্রিন্ট ও পুনঃমুদ্রণ</a>
+        </div>
+      </div>
+
+      <div class="mobile-accordion">
+        <button class="mobile-accordion__trigger" type="button" aria-expanded="false">
+          <span>মৃত্যু নিবন্ধন সেবাসমূহ</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+        <div class="mobile-accordion__panel">
+          <a href="#services" class="mobile-sublink">নতুন মৃত্যু নিবন্ধন আবেদন</a>
+          <a href="#services" class="mobile-sublink">মৃত্যু সনদ তথ্য সংশোধন</a>
+          <a href="#quick-verify" class="mobile-sublink">মৃত্যু সনদ যাচাই ও অবস্থা</a>
+          <a href="#services" class="mobile-sublink">মৃত্যু সনদ পুনঃমুদ্রণ</a>
+        </div>
+      </div>
+
+      <div class="mobile-accordion">
+        <button class="mobile-accordion__trigger" type="button" aria-expanded="false">
+          <span>ফি, আইন ও নির্দেশিকা</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+        <div class="mobile-accordion__panel">
+          <a href="#fees-laws" class="mobile-sublink">জন্ম ও মৃত্যু নিবন্ধন ফি চার্ট</a>
+          <a href="#process" class="mobile-sublink">৩ ধাপে আবেদন প্রক্রিয়া</a>
+          <a href="#fees-laws" class="mobile-sublink">আইন ২০০৪ ও বিধিমালা ২০১৮</a>
+          <a href="#fees-laws" class="mobile-sublink">প্রায়শই জিজ্ঞাসিত প্রশ্ন (FAQ)</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <span class="badge">
+            <i data-lucide="check-circle-2" style="width:14px;height:14px" aria-hidden="true"></i> ৪৫ দিনের মধ্যে নিবন্ধন সম্পূর্ণ ফ্রি
+          </span>
+          <h1 class="hero__title">জন্ম ও মৃত্যু নিবন্ধন এখন আরও <span class="hero__title-accent">সহজ ও নিরাপদ</span></h1>
+          <p class="hero__desc">
+            নতুন আবেদন, তথ্য সংশোধন, ফরম প্রিন্ট ও সনদ যাচাই। সব সেবা এখন এক জায়গায়।
+          </p>
+
+          <form class="search-box" role="search" action="#services">
+            <label for="hero-search" class="sr-only">সেবা খুঁজুন</label>
+            <input
+              id="hero-search"
+              class="search-box__input"
+              type="search"
+              placeholder="সেবা খুঁজুন (সংশোধন, ফি)..."
+            />
+            <button type="submit" class="btn btn--primary search-btn" aria-label="খুঁজুন">
+              <i data-lucide="search" class="search-btn__icon" aria-hidden="true"></i>
+              <span class="search-btn__label">খুঁজুন</span>
+            </button>
+          </form>
+
+          <div class="hero__chips">
+            <span>জনপ্রিয় সেবা:</span>
+            <a href="application.html" class="chip">নবজাতকের নিবন্ধন</a>
+            <a href="#services" class="chip">তথ্য সংশোধন</a>
+            <a href="#fees-laws" class="chip">সরকারি ফি</a>
+            <a href="#services" class="chip">আবেদন প্রিন্ট</a>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <img
+            src="assets/hero-illustration.jpg"
+            alt="বাংলাদেশি পরিবার ডিজিটাল জন্ম নিবন্ধন সেবা ও যাচাইকৃত সনদ গ্রহণ করছেন"
+            class="hero__img"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Verify / Application Status Widget -->
+    <section class="quick-verify" id="quick-verify" aria-labelledby="verify-heading">
+      <div class="container">
+        <div class="verify-card">
+          <div>
+            <h2 id="verify-heading" style="margin: 0 0 4px; font-size: 1.15rem;">
+              সনদ যাচাই ও আবেদনের অবস্থা
+            </h2>
+            <p style="margin: 0; font-size: 0.9rem; color: var(--text-secondary);">
+              লগইন ছাড়াই ১৭ ডিজিটের নম্বর দিয়ে তাৎক্ষণিক যাচাই করুন।
+            </p>
+            <p id="quick-verify-result" style="margin: 8px 0 0; font-size: 0.88rem; font-weight: 600;"></p>
+          </div>
+          <form class="verify-card__form" id="quick-verify-form">
+            <label for="verify-id" class="sr-only">নিবন্ধন বা আবেদন নম্বর</label>
+            <input
+              id="verify-id"
+              class="input-field"
+              type="text"
+              placeholder="১৭ ডিজিটের সনদ / আবেদন নম্বর"
+            />
+            <label for="verify-dob" class="sr-only">জন্ম তারিখ</label>
+            <input id="verify-dob" class="input-field" type="date" aria-label="জন্ম তারিখ" />
+            <button type="submit" class="btn btn--primary">
+              <i data-lucide="shield-check" style="width:16px;height:16px" aria-hidden="true"></i>
+              <span>যাচাই করুন</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Card & Tile-Based Services Grid -->
+    <section class="section" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section__header">
+          <div>
+            <h2 id="services-heading" class="section__title">নাগরিক সেবাসমূহ</h2>
+            <p class="section__subtitle">প্রয়োজন অনুযায়ী সেবা কার্ড নির্বাচন করে সরাসরি কাজ শুরু করুন</p>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="সেবার ধরন">
+            <button
+              class="tab-btn is-active"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-tab-target="birth"
+            >
+              জন্ম নিবন্ধন (৬)
+            </button>
+            <button
+              class="tab-btn"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-tab-target="death"
+            >
+              মৃত্যু নিবন্ধন (৪)
+            </button>
+          </div>
+        </div>
+
+        <!-- Birth Registration Tiles -->
+        <div class="tile-grid" data-tab-panel="birth" role="tabpanel">
+          <a href="application.html" class="tile">
+            <div class="tile__top">
+              <div class="tile__icon" aria-hidden="true">
+                <i data-lucide="file-plus-2" style="width:20px;height:20px"></i>
+              </div>
+              <span class="tile__tag tile__tag--popular">জনপ্রিয়</span>
+            </div>
+            <h3 class="tile__title">নতুন জন্ম নিবন্ধন আবেদন</h3>
+            <p class="tile__desc">লগইন ছাড়াই অনলাইনে নতুন জন্ম নিবন্ধনের ফরম পূরণ করুন।</p>
+            <span class="tile__cta">আবেদন করুন <i data-lucide="arrow-right" style="width:14px;height:14px" aria-hidden="true"></i></span>
+          </a>
+
+          <a href="#quick-verify" class="tile">
+            <div class="tile__top">
+              <div class="tile__icon" aria-hidden="true">
+                <i data-lucide="search" style="width:20px;height:20px"></i>
+              </div>
+              <span class="tile__tag">ট্র্যাকিং</span>
+            </div>
+            <h3 class="tile__title">আবেদনের অবস্থা</h3>
+            <p class="tile__desc">আবেদন নম্বর ও জন্ম তারিখ দিয়ে সর্বশেষ অবস্থা দেখুন।</p>
+            <span class="tile__cta">অবস্থা দেখুন <i data-lucide="arrow-right" style="width:14px;height:14px" aria-hidden="true"></i></span>
+          </a>
+
+          <a href="#correction" class="tile">
+            <div class="tile__top">
+              <div class="tile__icon" aria-hidden="true">
+                <i data-lucide="file-edit" style="width:20px;height:20px"></i>
+              </div>
+              <span class="tile__tag">সংশোধন</span>
+            </div>
+            <h3 class="tile__title">তথ্য সংশোধনের আবেদন</h3>
+            <p class="tile__desc">নাম, পিতা-মাতার নাম, জন্ম তারিখ বা ঠিকানা সংশোধন করুন।</p>
+            <span class="tile__cta">সংশোধন করুন <i data-lucide="arrow-right" style="width:14px;height:14px" aria-hidden="true"></i></span>
+          </a>
+
+          <a href="#quick-verify" class="tile">
+            <div class="tile__top">
+              <div class="tile__icon" aria-hidden="true">
+                <i data-lucide="shield-check" style="width:20px;height:20px"></i>
+              </div>
+              <span class="tile__tag">যাচাই</span>
+            </div>
+            <h3 class="tile__title">জন্ম সনদ যাচাই</h3>
+            <p class="tile__desc">১৭ ডিজিটের নম্বর দিয়ে জন্ম সনদের সত্যতা যাচাই করুন।</p>
+            <span class="tile__cta">যাচাই করুন <i data-lucide="arrow-right" style="width:14px;height:14px" aria-hidden="true"></i></span>
+          </a>
+
+          <a href="#print" class="tile">
+            <div class="tile__top">
+              <div class="tile__icon" aria-hidden="true">
+                <i data-lucide="printer" style="width:20px;height:20px"></i>
+              </div>
+              <span class="tile__tag">প্রিন্ট</span>
+            </div>
+            <h3 class="tile__title">আবেদন প্রিন্ট ও পুনঃমুদ্রণ</h3>
+            <p class="tile__desc">আবেদনপত্র প্রিন্ট বা হারানো সনদের নকল কপির আবেদন করুন।</p>
+            <span class="tile__cta">প্রিন্ট করুন <i data-lucide="arrow-right" style="width:14px;height:14px" aria-hidden="true"></i></span>
+          </a>
+
+          <a href="#cancel" class="tile">
+            <div class="tile__top">
+              <div class="tile__icon" aria-hidden="true">
+                <i data-lucide="x-circle" style="width:20px;height:20px"></i>
+              </div>
+              <span class="tile__tag">বাতিল</span>
+            </div>
+            <h3 class="tile__title">সনদ বাতিলের আবেদন</h3>
+            <p class="tile__desc">দ্বৈত বা ভুল নিবন্ধিত জন্ম সনদ বাতিলের আবেদন করুন।</p>
+            <span class="tile__cta">বিস্তারিত <i data-lucide="arrow-right" style="width:14px;height:14px" aria-hidden="true"></i></span>
+          </a>
+        </div>
+
+        <!-- Death Registration Tiles -->
+        <div class="tile-grid" data-tab-panel="death" role="tabpanel" hidden>
+          <a href="#death-apply" class="tile">
+            <div class="tile__top">
+              <div class="tile__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <span class="tile__tag tile__tag--popular">নতুন আবেদন</span>
+            </div>
+            <h3 class="tile__title">নতুন মৃত্যু নিবন্ধন আবেদন</h3>
+            <p class="tile__desc">মৃত্যুর ৪৫ দিনের মধ্যে বিনামূল্যে অনলাইনে মৃত্যু নিবন্ধনের আবেদন করুন।</p>
+            <span class="tile__cta">আবেদন শুরু করুন <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arrow-icon" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </a>
+
+          <a href="#death-status" class="tile">
+            <div class="tile__top">
+              <div class="tile__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </div>
+              <span class="tile__tag">ট্র্যাকিং ও যাচাই</span>
+            </div>
+            <h3 class="tile__title">মৃত্যু সনদ অবস্থা ও তথ্য যাচাই</h3>
+            <p class="tile__desc">আবেদনের অবস্থা জানুন এবং মৃত্যু নিবন্ধন সনদ অনলাইনে যাচাই করুন।</p>
+            <span class="tile__cta">যাচাই করুন <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arrow-icon" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </a>
+
+          <a href="#death-correction" class="tile">
+            <div class="tile__top">
+              <div class="tile__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              </div>
+              <span class="tile__tag">সংশোধন</span>
+            </div>
+            <h3 class="tile__title">মৃত্যু নিবন্ধন তথ্য সংশোধন</h3>
+            <p class="tile__desc">মৃত্যু সনদের নাম, তারিখ বা ঠিকানা সংক্রান্ত তথ্য সংশোধনের আবেদন করুন।</p>
+            <span class="tile__cta">সংশোধন করুন <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arrow-icon" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </a>
+
+          <a href="#death-print" class="tile">
+            <div class="tile__top">
+              <div class="tile__icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              </div>
+              <span class="tile__tag">প্রিন্ট/পুনঃমুদ্রণ</span>
+            </div>
+            <h3 class="tile__title">আবেদন প্রিন্ট ও সনদ পুনঃমুদ্রণ</h3>
+            <p class="tile__desc">মৃত্যু নিবন্ধন আবেদনপত্র প্রিন্ট এবং হারানো সনদ পুনঃমুদ্রণের আবেদন করুন।</p>
+            <span class="tile__cta">প্রিন্ট করুন <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arrow-icon" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Visual Process Section -->
+    <section class="section section--alt" id="process" aria-labelledby="process-heading">
+      <div class="container">
+        <div class="section__header">
+          <div>
+            <h2 id="process-heading" class="section__title">মাত্র ৩ ধাপে জন্ম ও মৃত্যু নিবন্ধন সম্পন্ন করুন</h2>
+            <p class="section__subtitle">জটিলতা ছাড়াই অনলাইনে আবেদন থেকে সনদ সংগ্রহের সহজ পথ</p>
+          </div>
+          <a href="application.html" class="btn btn--secondary btn--sm">বিস্তারিত গাইড দেখুন</a>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-card__num">১</div>
+            <h3 class="tile__title">অনলাইনে ফরম পূরণ ও OTP</h3>
+            <p class="tile__desc">বাংলা ও ইংরেজিতে সঠিক তথ্য দিন, প্রমাণপত্র সংযুক্ত করুন এবং মোবাইলে প্রাপ্ত OTP দিয়ে আবেদন জমা দিন।</p>
+          </div>
+          <div class="step-card">
+            <div class="step-card__num">২</div>
+            <h3 class="tile__title">প্রিন্ট কপি ও কাগজপত্র জমা</h3>
+            <p class="tile__desc">আবেদনপত্র প্রিন্ট করে সংযুক্ত কাগজপত্রের ফটোকপিসহ আপনার ইউনিয়ন পরিষদ, পৌরসভা বা সিটি কর্পোরেশন কার্যালয়ে জমা দিন।</p>
+          </div>
+          <div class="step-card">
+            <div class="step-card__num">৩</div>
+            <h3 class="tile__title">যাচাই ও ডিজিটাল সনদ সংগ্রহ</h3>
+            <p class="tile__desc">সর্বোচ্চ ৫–১৫ কার্যদিবসের মধ্যে যাচাই শেষে সনদ সংগ্রহ করুন এবং পোর্টালে ১৭ ডিজিটের নম্বর দিয়ে নিশ্চিত হোন।</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fee Schedule & Official Laws/FAQ -->
+    <section class="section" id="fees-laws" aria-labelledby="fees-heading">
+      <div class="container info-grid">
+        <div class="card">
+          <h2 id="fees-heading" class="section__title" style="font-size: 1.3rem;">সরকারি নিবন্ধন ফি চার্ট</h2>
+          <p class="section__subtitle">জন্ম ও মৃত্যু নিবন্ধন বিধিমালা, ২০১৮ অনুযায়ী নির্ধারিত সরকারি ফি</p>
+          <table class="fee-table">
+            <thead>
+              <tr>
+                <th>সেবার বিবরণ</th>
+                <th>নির্ধারিত ফি</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>জন্ম বা মৃত্যুর ৪৫ দিনের মধ্যে নিবন্ধন</td>
+                <td><span class="fee-pill">০ টাকা (ফ্রি)</span></td>
+              </tr>
+              <tr>
+                <td>৪৫ দিন পর থেকে ৫ বছর পর্যন্ত নিবন্ধন</td>
+                <td><span class="fee-pill">২৫ টাকা</span></td>
+              </tr>
+              <tr>
+                <td>৫ বছর অতিক্রান্ত হওয়ার পর নিবন্ধন</td>
+                <td><span class="fee-pill">৫০ টাকা</span></td>
+              </tr>
+              <tr>
+                <td>মূল সনদের নকল (ডুপ্লিকেট কপি)</td>
+                <td><span class="fee-pill">৫০ টাকা</span></td>
+              </tr>
+              <tr>
+                <td>বাংলাদেশ দূতাবাসে ৪৫ দিন পর নিবন্ধন</td>
+                <td><span class="fee-pill">১<span class="fee-mob-hide"> মার্কিন</span> ডলার</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2 class="section__title" style="font-size: 1.3rem;">আইন, বিধিমালা ও সাধারণ জিজ্ঞাসা</h2>
+          <p class="section__subtitle">নিবন্ধন সংক্রান্ত সরকারি নীতিমালা ও নাগরিক নির্দেশিকা</p>
+          <div class="law-list">
+            <a href="#law-2004" class="law-item">
+              <span class="law-item__left"><span class="law-item__icon" aria-hidden="true"><i data-lucide="scale" style="width:15px;height:15px"></i></span><span>জন্ম ও মৃত্যু নিবন্ধন আইন, ২০০৪</span></span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arrow-icon" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#rule-2018" class="law-item">
+              <span class="law-item__left"><span class="law-item__icon" aria-hidden="true"><i data-lucide="book-open" style="width:15px;height:15px"></i></span><span>নিবন্ধন বিধিমালা, ২০১৮</span></span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arrow-icon" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#guide-2021" class="law-item">
+              <span class="law-item__left"><span class="law-item__icon" aria-hidden="true"><i data-lucide="file-text" style="width:15px;height:15px"></i></span><span>নিবন্ধন নির্দেশিকা, ২০২১</span></span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arrow-icon" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#faq" class="law-item">
+              <span class="law-item__left"><span class="law-item__icon" aria-hidden="true"><i data-lucide="message-circle-question" style="width:15px;height:15px"></i></span><span>সাধারণ প্রশ্নোত্তর (FAQ)</span></span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arrow-icon" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Zero-Overflow Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">রেজিস্ট্রার জেনারেলের কার্যালয়, জন্ম ও মৃত্যু নিবন্ধন</h2>
+          <p style="margin: 0 0 12px; font-size: 0.9rem; line-height: 1.6;">
+            স্থানীয় সরকার বিভাগ, স্থানীয় সরকার, পল্লী উন্নয়ন ও সমবায় মন্ত্রণালয়, গণপ্রজাতন্ত্রী বাংলাদেশ সরকার।
+          </p>
+          <div class="helpline-pills">
+            <a href="tel:16152" class="helpline-pill">
+              <i data-lucide="phone" style="width:14px;height:14px" aria-hidden="true"></i>
+              <span>BDRIS: ১৬১৫২</span>
+            </a>
+            <a href="tel:333" class="helpline-pill">
+              <i data-lucide="headphones" style="width:14px;height:14px" aria-hidden="true"></i>
+              <span>জাতীয় সেবা: ৩৩৩</span>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-title">গুরুত্বপূর্ণ নাগরিক সেবা</h3>
+          <ul class="footer-links">
+            <li><a href="application.html">নতুন জন্ম নিবন্ধন আবেদন</a></li>
+            <li><a href="#quick-verify">আবেদনের বর্তমান অবস্থা</a></li>
+            <li><a href="#quick-verify">সনদ যাচাই (e-Verify)</a></li>
+            <li><a href="#services">তথ্য সংশোধনের আবেদন</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title">নীতিমালা ও যোগাযোগ</h3>
+          <ul class="footer-links">
+            <li><a href="#fees-laws">সরকারি ফি ও নির্দেশিকা</a></li>
+            <li><a href="#fees-laws">অ্যাক্সেসিবিলিটি বিবৃতি</a></li>
+            <li><a href="https://orgbdr.gov.bd">রেজিস্ট্রার জেনারেল ওয়েবসাইট</a></li>
+            <li><a href="https://bangladesh.gov.bd">জাতীয় তথ্য বাতায়ন</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© ২০২৬ জন্ম ও মৃত্যু নিবন্ধন তথ্য ব্যবস্থা (BDRIS) · সর্বস্বত্ব সংরক্ষিত</span>
+        <span>নাগরিকবান্ধব ও প্রবেশগম্য ডিজাইন (WCAG 2.1 AA)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 5-Item Icon-Only Hybrid-Glass Mobile Bottom Navbar (Center Emerald FAB) -->
+  <nav class="mobile-bottom-nav" aria-label="মোবাইল দ্রুত নেভিগেশন">
+    <a href="index.html" class="mobile-bottom-nav__item is-active" aria-current="page" aria-label="হোম" title="হোম">
+      <i data-lucide="home" style="width:19px;height:19px" aria-hidden="true"></i>
+    </a>
+    <a href="#quick-verify" class="mobile-bottom-nav__item" aria-label="সনদ যাচাই" title="সনদ যাচাই">
+      <i data-lucide="shield-check" style="width:19px;height:19px" aria-hidden="true"></i>
+    </a>
+    <a href="application.html" class="mobile-bottom-nav__item mobile-bottom-nav__item--fab" aria-label="নতুন আবেদন" title="নতুন আবেদন">
+      <span class="mobile-bottom-nav__fab-circle" aria-hidden="true">
+        <i data-lucide="file-plus-2" style="width:21px;height:21px"></i>
+      </span>
+    </a>
+    <a href="#services" class="mobile-bottom-nav__item" aria-label="তথ্য সংশোধন" title="তথ্য সংশোধন">
+      <i data-lucide="file-edit" style="width:19px;height:19px" aria-hidden="true"></i>
+    </a>
+    <a href="#fees-laws" class="mobile-bottom-nav__item" aria-label="সহায়তা ও ফি" title="সহায়তা ও ফি">
+      <i data-lucide="help-circle" style="width:19px;height:19px" aria-hidden="true"></i>
+    </a>
+  </nav>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="app.js"></script>
+</body>
+</html>

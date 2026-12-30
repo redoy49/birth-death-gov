@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>নতুন জন্ম নিবন্ধন আবেদন ও গাইড | BDRIS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-orbs" aria-hidden="true">
+    <span class="orb orb--emerald"></span>
+    <span class="orb orb--rose"></span>
+  </div>
+  <a class="skip-link" href="#main-content">মূল বিষয়বস্তুতে যান</a>
+
+  <!-- Accessibility & Government Utility Bar -->
+  <div class="a11y-bar" role="region" aria-label="অ্যাক্সেসিবিলিটি ও সহায়তা বার">
+    <div class="container a11y-bar__inner">
+      <div class="a11y-bar__gov">
+        <span class="a11y-bar__dot" aria-hidden="true"></span>
+        <span>গণপ্রজাতন্ত্রী বাংলাদেশ সরকার · রেজিস্ট্রার জেনারেলের কার্যালয়</span>
+      </div>
+      <div class="a11y-controls">
+        <div class="a11y-group" role="group" aria-label="ফন্টের আকার পরিবর্তন">
+          <button class="a11y-btn" type="button" data-font-set="sm" aria-pressed="false">A-</button>
+          <button class="a11y-btn" type="button" data-font-set="md" aria-pressed="true">A</button>
+          <button class="a11y-btn" type="button" data-font-set="lg" aria-pressed="false">A+</button>
+        </div>
+        <button class="a11y-btn" type="button" id="toggle-solid" aria-pressed="false" aria-label="সলিড মোড">
+          <i data-lucide="layers" style="width:14px;height:14px" aria-hidden="true"></i> সলিড<span class="a11y-label-long"> মোড</span>
+        </button>
+        <button class="a11y-btn" type="button" id="toggle-guide" aria-pressed="false" aria-label="রিডিং গাইড">
+          <i data-lucide="eye" style="width:14px;height:14px" aria-hidden="true"></i> <span class="a11y-label-long">রিডিং </span>গাইড
+        </button>
+        <button class="a11y-btn a11y-btn--lang" type="button" aria-label="ভাষা পরিবর্তন করুন">বাংলা<span class="lang-divider" aria-hidden="true"></span>EN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="BDRIS হোমপেজ">
+        <div class="brand__seal">
+          <img src="assets/bdris-logo.png" alt="রেজিস্ট্রার জেনারেলের কার্যালয়, জন্ম ও মৃত্যু নিবন্ধন সিল" width="44" height="44" />
+        </div>
+        <div class="brand__text">
+          <span class="brand__title">জন্ম ও মৃত্যু নিবন্ধন (BDRIS)</span>
+          <span class="brand__sub">স্থানীয় সরকার বিভাগ · বাংলাদেশ</span>
+        </div>
+        <span class="brand__short">BDRIS</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="প্রধান নেভিগেশন">
+        <a href="index.html" class="nav-link">হোম</a>
+        <a href="application.html" class="nav-link is-active">জন্ম নিবন্ধন</a>
+        <a href="index.html#services" class="nav-link">মৃত্যু নিবন্ধন</a>
+        <a href="index.html#quick-verify" class="nav-link">যাচাই ও ট্র্যাক</a>
+        <a href="index.html#fees-laws" class="nav-link">ফি ও নির্দেশিকা</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="index.html#quick-verify" class="btn btn--secondary btn--sm">
+          <i data-lucide="shield-check" style="width:15px;height:15px" aria-hidden="true"></i> আবেদন যাচাই
+        </a>
+        <a href="#login" class="btn btn--ghost btn--sm">
+          <i data-lucide="log-in" style="width:15px;height:15px" aria-hidden="true"></i> অফিস লগইন
+        </a>
+        <button
+          class="mobile-toggle"
+          id="mobile-menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="মেনু খুলুন"
+        >
+          <i data-lucide="menu" style="width:18px;height:18px" aria-hidden="true"></i>
+          <span class="mobile-toggle__label">মেনু</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" aria-label="মোবাইল নেভিগেশন">
+      <div class="mobile-accordion">
+        <button class="mobile-accordion__trigger" type="button" aria-expanded="true">
+          <span>জন্ম নিবন্ধন সেবাসমূহ</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+        <div class="mobile-accordion__panel is-open">
+          <a href="application.html" class="mobile-sublink">নতুন জন্ম নিবন্ধন আবেদন</a>
+          <a href="index.html#services" class="mobile-sublink">তথ্য সংশোধনের আবেদন</a>
+          <a href="index.html#quick-verify" class="mobile-sublink">আবেদনের বর্তমান অবস্থা</a>
+        </div>
+      </div>
+      <div class="mobile-accordion">
+        <button class="mobile-accordion__trigger" type="button" aria-expanded="false">
+          <span>হোম ও অন্যান্য সেবা</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+        <div class="mobile-accordion__panel">
+          <a href="index.html" class="mobile-sublink">মূল হোমপেজ</a>
+          <a href="index.html#fees-laws" class="mobile-sublink">সরকারি ফি চার্ট</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb" aria-label="ব্রেডক্রাম্ব">
+      <a href="index.html">হোম</a>
+      <span aria-hidden="true">›</span>
+      <a href="index.html#services">জন্ম নিবন্ধন</a>
+      <span aria-hidden="true">›</span>
+      <span aria-current="page" style="font-weight: 600; color: var(--text-primary);">নতুন জন্ম নিবন্ধন আবেদন</span>
+    </nav>
+
+    <!-- Soft Grid-Lined Inner Hero Banner -->
+    <section class="inner-hero" aria-labelledby="app-hero-title">
+      <div class="inner-hero__pills">
+        <span class="inner-hero__pill"><span class="inner-hero__dot" aria-hidden="true"></span>লগইন ছাড়াই আবেদন<span class="inner-pill-long">যোগ্য</span></span>
+        <span class="inner-hero__pill inner-hero__pill--accent">মোবাইল OTP<span class="inner-pill-long"> ভেরিফিকেশন</span></span>
+      </div>
+      <h1 id="app-hero-title" class="inner-hero__title">
+        নতুন জন্ম নিবন্ধন আবেদন ও<br />
+        <em>প্রস্তুতি গাইড</em>
+      </h1>
+      <p class="inner-hero__desc">
+        <span class="inner-desc-long">ফরম পূরণের আগে বয়স অনুযায়ী প্রয়োজনীয় </span>কাগজপত্র ও সরকারি ফি দেখে <span class="inner-desc-long">নিন, তারপর </span>৪টি সহজ ধাপে আবেদন <span class="inner-desc-long">সম্পন্ন </span>করুন।
+      </p>
+    </section>
+
+    <!-- 4-Step Progress Indicator -->
+    <ol class="stepper" aria-label="আবেদনের ৪টি ধাপ" style="list-style: none; padding: 0;">
+      <li class="stepper__item is-active">
+        <span class="stepper__circle">১</span>
+        <div>
+          <div style="font-weight: 700; font-size: 0.9rem;">কার্যালয় ও পরিচয়</div>
+          <div style="font-size: 0.78rem; color: var(--text-secondary);">চলমান ধাপ</div>
+        </div>
+      </li>
+      <li class="stepper__item">
+        <span class="stepper__circle">২</span>
+        <div>
+          <div style="font-weight: 700; font-size: 0.9rem;">জন্মস্থানের ঠিকানা</div>
+          <div style="font-size: 0.78rem; color: var(--text-muted);">বাংলা ও ইংরেজি</div>
+        </div>
+      </li>
+      <li class="stepper__item">
+        <span class="stepper__circle">৩</span>
+        <div>
+          <div style="font-weight: 700; font-size: 0.9rem;">পিতা-মাতার তথ্য</div>
+          <div style="font-size: 0.78rem; color: var(--text-muted);">নিবন্ধন নম্বর ও যাচাই</div>
+        </div>
+      </li>
+      <li class="stepper__item">
+        <span class="stepper__circle">৪</span>
+        <div>
+          <div style="font-weight: 700; font-size: 0.9rem;">প্রমাণপত্র ও OTP</div>
+          <div style="font-size: 0.78rem; color: var(--text-muted);">জমা ও প্রিন্ট</div>
+        </div>
+      </li>
+    </ol>
+
+    <!-- Two-Column Application + Sticky Guide Layout -->
+    <div class="app-layout">
+      <div>
+        <!-- Upfront Age-Based Document & Fee Preparation Card -->
+        <section class="form-card" aria-labelledby="prep-heading">
+          <div class="section__header" style="margin-bottom: 14px;">
+            <div>
+              <h2 id="prep-heading" style="margin: 0 0 4px; font-size: 1.15rem;">
+                আবেদনের আগে প্রস্তুতি: বয়স অনুযায়ী ফি ও কাগজপত্র দেখুন
+              </h2>
+              <p style="margin: 0; font-size: 0.88rem; color: var(--text-secondary);">
+                নিবন্ধনাধীন ব্যক্তির বয়স নির্বাচন করলে কী কী কাগজ লাগবে তা সাথে সাথে দেখতে পাবেন।
+              </p>
+            </div>
+          </div>
+
+          <div class="tabs prep-tabs" style="margin-bottom: 16px;">
+            <button type="button" class="tab-btn is-active" data-age-tier="0-45d">০–৪৫ দিন</button>
+            <button type="button" class="tab-btn" data-age-tier="45d-5y">৪৫ দিন–৫ বছর</button>
+            <button type="button" class="tab-btn" data-age-tier="5y+">৫+ বছর</button>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+            <strong>প্রযোজ্য সরকারি ফি:</strong>
+            <span class="fee-pill" id="dynamic-fee">০ টাকা (সম্পূর্ণ বিনামূল্যে)</span>
+          </div>
+
+          <ul class="checklist" id="dynamic-docs">
+            <li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="check-icon" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg><span>হাসপাতাল/ক্লিনিকের ছাড়পত্র বা বার্থ অ্যাটেনডেন্টের প্রত্যয়ন</span></li>
+            <li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="check-icon" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg><span>স্থায়ী ঠিকানার প্রমাণ (কর রসিদ বা পিতা-মাতার NID/পাসপোর্ট)</span></li>
+            <li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="check-icon" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg><span>পিতা ও মাতার জন্ম নিবন্ধন নম্বর (অনলাইন)</span></li>
+          </ul>
+        </section>
+
+        <!-- Step 1 Card: Registrar Office Selection -->
+        <form aria-label="নতুন জন্ম নিবন্ধন আবেদন ফরম">
+          <section class="form-card" aria-labelledby="office-heading">
+            <h2 id="office-heading" style="margin: 0 0 6px; font-size: 1.15rem;">
+              ধাপ ১.১: কোন ঠিকানার নিবন্ধক কার্যালয়ে আবেদন করতে চান?
+            </h2>
+            <p style="margin: 0 0 16px; font-size: 0.88rem; color: var(--text-secondary);">
+              যে কার্যালয়ে গিয়ে মূল কাগজপত্র জমা দেওয়া ও সনদ সংগ্রহ করা সহজ, সেই ঠিকানাটি নির্বাচন করুন।
+            </p>
+
+            <div class="radio-cards">
+              <label class="radio-card is-selected">
+                <input type="radio" name="office-type" value="birthplace" checked style="min-width: 20px; min-height: 20px;" />
+                <div>
+                  <div style="font-weight: 700;">জন্মস্থানের ঠিকানা</div>
+                  <div style="font-size: 0.82rem; color: var(--text-secondary);">যেখানে শিশুর জন্ম হয়েছে সেই ইউনিয়ন/পৌরসভা/সিটি কর্পোরেশন</div>
+                </div>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="office-type" value="permanent" style="min-width: 20px; min-height: 20px;" />
+                <div>
+                  <div style="font-weight: 700;">স্থায়ী ঠিকানা</div>
+                  <div style="font-size: 0.82rem; color: var(--text-secondary);">পরিবারের স্থায়ী নিবাসের সংশ্লিষ্ট নিবন্ধক কার্যালয়</div>
+                </div>
+              </label>
+            </div>
+
+            <label style="display: flex; align-items: center; gap: 10px; margin-top: 14px; min-height: 44px; cursor: pointer;">
+              <input type="checkbox" style="width: 20px; height: 20px;" />
+              <span style="font-size: 0.92rem;">বিদেশে অবস্থানরত নাগরিক হলে <strong>বাংলাদেশ দূতাবাসে</strong> আবেদন করুন</span>
+            </label>
+          </section>
+
+          <!-- Step 1.2 Card: Applicant / Child Information -->
+          <section class="form-card" aria-labelledby="person-heading">
+            <h2 id="person-heading" style="margin: 0 0 6px; font-size: 1.15rem;">
+              ধাপ ১.২: নিবন্ধনাধীন ব্যক্তির পরিচিতি (বাংলা ও ইংরেজিতে)
+            </h2>
+            <div class="alert-box">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="alert-icon" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+              <span><strong>জরুরি পরামর্শ:</strong> নামে ডট (<code>.</code>), হাইফেন (<code>-</code>) বা কোলন (<code>:</code>) ব্যবহার করবেন না। ইংরেজি বানানটি ভবিষ্যতে পাসপোর্ট ও এনআইডিতে ব্যবহৃত হবে।</span>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="bn-first">নামের প্রথম অংশ (বাংলায়) <span class="req">*</span></label>
+                <input id="bn-first" class="input-field" type="text" placeholder="যেমন: আরিয়ান" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="bn-last">নামের শেষ অংশ (বাংলায়) <span class="req">*</span></label>
+                <input id="bn-last" class="input-field" type="text" placeholder="যেমন: রহমান" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="en-first">First Name (in English) <span class="req">*</span></label>
+                <input id="en-first" class="input-field" type="text" placeholder="e.g. Arian" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="en-last">Last Name (in English) <span class="req">*</span></label>
+                <input id="en-last" class="input-field" type="text" placeholder="e.g. Rahman" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="dob">জন্ম তারিখ (খ্রিঃ) <span class="req">*</span></label>
+                <input id="dob" class="input-field" type="date" required />
+                <span class="form-hint">ক্যালেন্ডার থেকে জন্ম তারিখ নির্বাচন করুন</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="gender">লিঙ্গ <span class="req">*</span></label>
+                <select id="gender" class="input-field" required>
+                  <option value="">নির্বাচন করুন</option>
+                  <option value="male">পুরুষ (Male)</option>
+                  <option value="female">নারী (Female)</option>
+                  <option value="other">অন্যান্য (Third Gender)</option>
+                </select>
+              </div>
+
+              <div class="form-group form-group--full">
+                <label class="form-label" for="birth-order">পিতা ও মাতার কততম সন্তান <span class="req">*</span></label>
+                <select id="birth-order" class="input-field" required>
+                  <option value="">নির্বাচন করুন</option>
+                  <option value="1">১ম সন্তান</option>
+                  <option value="2">২য় সন্তান</option>
+                  <option value="3">৩য় সন্তান</option>
+                  <option value="4">৪র্থ বা ততোধিক</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-nav-actions">
+              <a href="index.html" class="btn btn--ghost">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arrow-icon" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                <span>হোমপেজ<span class="form-nav-long">ে ফিরুন</span></span>
+              </a>
+              <button type="button" class="btn btn--primary">
+                <span><span class="form-nav-long">পরবর্তী ধাপ: </span>জন্মস্থানের ঠিকানা</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arrow-icon" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </section>
+        </form>
+      </div>
+
+      <!-- Sticky Right-Side Summary & Help Card -->
+      <aside class="sticky-summary" aria-label="আবেদন সহায়িকা ও ফি সারাংশ">
+        <div class="card" style="margin-bottom: 16px;">
+          <h2 style="margin: 0 0 10px; font-size: 1.1rem;">আবেদনের সংক্ষিপ্ত নির্দেশিকা</h2>
+          <ul class="checklist">
+            <li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="check-icon" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg><span><strong>সংযুক্তি সীমা:</strong> প্রতিটি প্রমাণপত্রের ছবি ২ মেগাবাইটের (2MB) কম হতে হবে।</span></li>
+            <li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="check-icon" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg><span><strong>সচল মোবাইল নম্বর:</strong> OTP ও আবেদন নম্বর পেতে নিজের বা অভিভাবকের নম্বর ব্যবহার করুন।</span></li>
+            <li><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="check-icon" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg><span><strong>সময়সীমা:</strong> কাগজপত্র জমার ৫–১৫ কার্যদিবসের মধ্যে সনদ পাওয়া যায়।</span></li>
+          </ul>
+          <hr style="border: 0; border-top: 1px solid var(--border-subtle); margin: 16px 0;" />
+          <p style="margin: 0 0 10px; font-size: 0.9rem;">
+            <strong>আগেই আবেদন করেছেন?</strong> আবেদনপত্র প্রিন্ট বা অবস্থা যাচাই করতে নিচের বাটনে যান:
+          </p>
+          <a href="index.html#quick-verify" class="btn btn--secondary" style="width: 100%;">
+            <i data-lucide="printer" style="width:16px;height:16px" aria-hidden="true"></i>
+            <span>আবেদনপত্র প্রিন্ট / যাচাই</span>
+          </a>
+        </div>
+
+        <div class="card" style="background: var(--gov-green-light); border-color: var(--gov-green-border);">
+          <h3 style="margin: 0 0 6px; font-size: 1rem; color: var(--gov-green-dark);">সহায়তা প্রয়োজন?</h3>
+          <p style="margin: 0 0 8px; font-size: 0.88rem; color: var(--text-primary);">
+            BDRIS হেল্পলাইন: <strong>১৬১৫২</strong><br />
+            জাতীয় তথ্য সেবা: <strong>৩৩৩</strong>
+          </p>
+          <p style="margin: 0; font-size: 0.82rem; color: var(--text-secondary);">
+            সকাল ৯টা – বিকাল ৫টা (সরকারি ছুটির দিন ব্যতীত)
+          </p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top: 0;">
+        <span>© ২০২৬ জন্ম ও মৃত্যু নিবন্ধন তথ্য ব্যবস্থা (BDRIS) · রেজিস্ট্রার জেনারেলের কার্যালয়</span>
+        <span>হেল্পলাইন: ১৬১৫২ · ৩৩৩</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 5-Item Icon-Only Hybrid-Glass Mobile Bottom Navbar (Center Emerald FAB) -->
+  <nav class="mobile-bottom-nav" aria-label="মোবাইল দ্রুত নেভিগেশন">
+    <a href="index.html" class="mobile-bottom-nav__item" aria-label="হোম" title="হোম">
+      <i data-lucide="home" style="width:19px;height:19px" aria-hidden="true"></i>
+    </a>
+    <a href="index.html#quick-verify" class="mobile-bottom-nav__item" aria-label="সনদ যাচাই" title="সনদ যাচাই">
+      <i data-lucide="shield-check" style="width:19px;height:19px" aria-hidden="true"></i>
+    </a>
+    <a href="application.html" class="mobile-bottom-nav__item mobile-bottom-nav__item--fab is-active" aria-current="page" aria-label="নতুন আবেদন" title="নতুন আবেদন">
+      <span class="mobile-bottom-nav__fab-circle" aria-hidden="true">
+        <i data-lucide="file-plus-2" style="width:21px;height:21px"></i>
+      </span>
+    </a>
+    <a href="index.html#services" class="mobile-bottom-nav__item" aria-label="তথ্য সংশোধন" title="তথ্য সংশোধন">
+      <i data-lucide="file-edit" style="width:19px;height:19px" aria-hidden="true"></i>
+    </a>
+    <a href="index.html#fees-laws" class="mobile-bottom-nav__item" aria-label="সহায়তা ও ফি" title="সহায়তা ও ফি">
+      <i data-lucide="help-circle" style="width:19px;height:19px" aria-hidden="true"></i>
+    </a>
+  </nav>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="app.js"></script>
+</body>
+</html>
