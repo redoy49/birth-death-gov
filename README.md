@@ -4,6 +4,9 @@ A light-mode, accessible, mobile-first redesign of Bangladesh's **Birth & Death 
 
 Built with pure **HTML**, **CSS**, and **Vanilla JavaScript** — zero build step, opens directly in any browser, and imports cleanly into Figma for editable frames and 4-page PDF submission.
 
+- **Live Demo (Homepage):** https://bdris-gov.pages.dev
+- **Live Demo (Inner Page):** https://bdris-gov.pages.dev/application
+
 ---
 
 ## Live Screens
