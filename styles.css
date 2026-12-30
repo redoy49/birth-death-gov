@@ -250,7 +250,13 @@ body.reading-guide .tile:hover {
   color: var(--gov-green-deep);
   font-family: var(--font-ui);
   font-size: 0.8125rem;
-  border-bottom: 1px solid rgba(167, 243, 208, 0.72);
+  max-width: 1240px;
+  width: calc(100% - 32px);
+  margin: 0 auto;
+  border-radius: 0 0 22px 22px;
+  border: 1px solid rgba(167, 243, 208, 0.80);
+  border-top: none;
+  box-shadow: 0 8px 18px -10px rgba(5, 150, 105, 0.14);
 }
 
 .a11y-bar__inner {
@@ -259,7 +265,7 @@ body.reading-guide .tile:hover {
   justify-content: space-between;
   gap: 12px;
   min-height: 44px;
-  padding: 6px 0;
+  padding: 6px 20px;
   flex-wrap: wrap;
 }
 
@@ -770,6 +776,10 @@ body.reading-guide .tile:hover {
   color: var(--text-secondary);
 }
 
+.hero__chips-row {
+  display: contents;
+}
+
 .chip {
   display: inline-flex;
   align-items: center;
@@ -1142,6 +1152,28 @@ select.input-field {
 .fee-table th {
   color: var(--text-secondary);
   font-weight: 600;
+}
+
+.fee-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fee-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  background: var(--gov-green-light);
+  border: 1px solid rgba(167, 243, 208, 0.75);
+  color: var(--gov-green-dark);
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.fee-mob-only {
+  display: none;
 }
 
 .fee-pill {
@@ -1564,14 +1596,20 @@ input[type='checkbox'] {
     display: none;
   }
 
-  /* Single-line centered compact utility bar on Mobile (gov line hidden for clean above-the-fold) */
+  /* U-shape rounded-bottom compact utility bar on Mobile (gov line hidden) */
+  .a11y-bar {
+    width: calc(100% - 24px);
+    margin: 0 auto;
+    border-radius: 0 0 22px 22px;
+  }
+
   .a11y-bar__gov {
     display: none;
   }
 
   .a11y-bar__inner {
     justify-content: center;
-    padding: 6px 0;
+    padding: 6px 8px;
     min-height: 40px;
   }
 
@@ -1590,12 +1628,12 @@ input[type='checkbox'] {
   }
 
   .a11y-btn {
-    min-height: 30px;
+    min-height: 29px;
     min-width: auto;
-    padding: 3px 9px;
+    padding: 3px 8px;
     white-space: nowrap;
     flex-shrink: 0;
-    font-size: 0.7rem;
+    font-size: 0.69rem;
   }
 
   .a11y-group {
@@ -1604,10 +1642,10 @@ input[type='checkbox'] {
   }
 
   .a11y-group .a11y-btn {
-    min-width: 24px;
-    min-height: 24px;
+    min-width: 23px;
+    min-height: 23px;
     padding: 1px 6px;
-    font-size: 0.7rem;
+    font-size: 0.69rem;
   }
 
   .a11y-label-long {
@@ -1641,6 +1679,27 @@ input[type='checkbox'] {
   .inner-desc-long,
   .fee-mob-hide {
     display: none;
+  }
+
+  .fee-mob-only {
+    display: inline;
+  }
+
+  .fee-table th,
+  .fee-table td {
+    padding: 10px 6px;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  .fee-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .fee-icon svg {
+    width: 12px;
+    height: 12px;
   }
 
   .inner-hero__title {
@@ -1733,23 +1792,35 @@ input[type='checkbox'] {
     font-size: 0.88rem;
   }
 
-  /* All 4 Popular Chips cleanly visible in natural pill wrap on Mobile */
+  /* All 4 Popular Chips locked cleanly on 1 single line on Mobile */
   .hero__chips {
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: flex-start;
     gap: 6px;
-    overflow: visible;
     max-width: 100%;
   }
 
   .hero__chips > span {
-    width: 100%;
     font-size: 0.8rem;
-    margin-bottom: 2px;
+  }
+
+  .hero__chips-row {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .chip-long {
+    display: none;
   }
 
   .chip {
+    flex: 1 1 auto;
+    justify-content: center;
     min-height: 34px;
-    padding: 4px 12px;
+    padding: 4px 8px;
     font-size: 0.78rem;
     white-space: nowrap;
   }
