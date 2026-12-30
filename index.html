@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>জন্ম ও মৃত্যু নিবন্ধন তথ্য ব্যবস্থা (BDRIS) | গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</title>
+  <meta name="description" content="নতুন জন্ম ও মৃত্যু নিবন্ধন আবেদন, তথ্য সংশোধন, ফরম প্রিন্ট ও ১৭ ডিজিটের সনদ যাচাই। সবার জন্য সহজ ও প্রবেশগম্য নাগরিক পোর্টাল।" />
+  <link rel="icon" type="image/png" href="assets/bdris-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet" />
@@ -35,7 +37,7 @@
         <button class="a11y-btn" type="button" id="toggle-guide" aria-pressed="false" aria-label="রিডিং গাইড">
           <i data-lucide="eye" style="width:14px;height:14px" aria-hidden="true"></i> <span class="a11y-label-long">রিডিং </span>গাইড
         </button>
-        <button class="a11y-btn a11y-btn--lang" type="button" aria-label="ভাষা পরিবর্তন করুন">বাংলা<span class="lang-divider" aria-hidden="true"></span>EN</button>
+        <button class="a11y-btn a11y-btn--lang" type="button" aria-label="ভাষা পরিবর্তন করুন (বর্তমান ভাষা বাংলা)"><span class="lang-active">বাংলা</span><span class="lang-divider" aria-hidden="true"></span><span class="lang-inactive">EN</span></button>
       </div>
     </div>
   </div>
@@ -194,8 +196,8 @@
               type="text"
               placeholder="১৭ ডিজিটের সনদ / আবেদন নম্বর"
             />
-            <label for="verify-dob" class="sr-only">জন্ম তারিখ</label>
-            <input id="verify-dob" class="input-field" type="date" aria-label="জন্ম তারিখ" />
+            <label for="verify-dob" class="sr-only">জন্ম তারিখ (দিন/মাস/বছর)</label>
+            <input id="verify-dob" class="input-field" type="date" aria-label="জন্ম তারিখ (দিন/মাস/বছর)" title="জন্ম তারিখ (দিন/মাস/বছর)" />
             <button type="submit" class="btn btn--primary">
               <i data-lucide="shield-check" style="width:16px;height:16px" aria-hidden="true"></i>
               <span>যাচাই করুন</span>
@@ -508,27 +510,33 @@
     </div>
   </footer>
 
-  <!-- 5-Item Icon-Only Hybrid-Glass Mobile Bottom Navbar (Center Emerald FAB) -->
+  <!-- 5-Item Hybrid-Glass Mobile Bottom Navbar (10px Labels + Center Emerald FAB) -->
   <nav class="mobile-bottom-nav" aria-label="মোবাইল দ্রুত নেভিগেশন">
-    <a href="index.html" class="mobile-bottom-nav__item is-active" aria-current="page" aria-label="হোম" title="হোম">
-      <i data-lucide="home" style="width:19px;height:19px" aria-hidden="true"></i>
+    <a href="index.html" class="mobile-bottom-nav__item is-active" aria-current="page" aria-label="হোম">
+      <i data-lucide="home" style="width:18px;height:18px" aria-hidden="true"></i>
+      <span class="mobile-bottom-nav__label">হোম</span>
     </a>
-    <a href="#quick-verify" class="mobile-bottom-nav__item" aria-label="সনদ যাচাই" title="সনদ যাচাই">
-      <i data-lucide="shield-check" style="width:19px;height:19px" aria-hidden="true"></i>
+    <a href="#quick-verify" class="mobile-bottom-nav__item" aria-label="সনদ যাচাই">
+      <i data-lucide="shield-check" style="width:18px;height:18px" aria-hidden="true"></i>
+      <span class="mobile-bottom-nav__label">যাচাই</span>
     </a>
-    <a href="application.html" class="mobile-bottom-nav__item mobile-bottom-nav__item--fab" aria-label="নতুন আবেদন" title="নতুন আবেদন">
+    <a href="application.html" class="mobile-bottom-nav__item mobile-bottom-nav__item--fab" aria-label="নতুন আবেদন">
       <span class="mobile-bottom-nav__fab-circle" aria-hidden="true">
-        <i data-lucide="file-plus-2" style="width:21px;height:21px"></i>
+        <i data-lucide="file-plus-2" style="width:20px;height:20px"></i>
       </span>
+      <span class="mobile-bottom-nav__label">আবেদন</span>
     </a>
-    <a href="#services" class="mobile-bottom-nav__item" aria-label="তথ্য সংশোধন" title="তথ্য সংশোধন">
-      <i data-lucide="file-edit" style="width:19px;height:19px" aria-hidden="true"></i>
+    <a href="#services" class="mobile-bottom-nav__item" aria-label="তথ্য সংশোধন">
+      <i data-lucide="file-edit" style="width:18px;height:18px" aria-hidden="true"></i>
+      <span class="mobile-bottom-nav__label">সংশোধন</span>
     </a>
-    <a href="#fees-laws" class="mobile-bottom-nav__item" aria-label="সহায়তা ও ফি" title="সহায়তা ও ফি">
-      <i data-lucide="help-circle" style="width:19px;height:19px" aria-hidden="true"></i>
+    <a href="#fees-laws" class="mobile-bottom-nav__item" aria-label="সহায়তা ও ফি">
+      <i data-lucide="help-circle" style="width:18px;height:18px" aria-hidden="true"></i>
+      <span class="mobile-bottom-nav__label">সহায়তা</span>
     </a>
   </nav>
 
+  <div id="proto-toast" class="proto-toast" role="status" aria-live="polite"></div>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="app.js"></script>
 </body>

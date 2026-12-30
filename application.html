@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>নতুন জন্ম নিবন্ধন আবেদন ও গাইড | BDRIS</title>
+  <meta name="description" content="নতুন জন্ম নিবন্ধনের জন্য বয়স অনুযায়ী ফি, প্রয়োজনীয় কাগজপত্র ও ৪ ধাপের সহজ আবেদন প্রস্তুতি গাইড।" />
+  <link rel="icon" type="image/png" href="assets/bdris-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet" />
@@ -35,7 +37,7 @@
         <button class="a11y-btn" type="button" id="toggle-guide" aria-pressed="false" aria-label="রিডিং গাইড">
           <i data-lucide="eye" style="width:14px;height:14px" aria-hidden="true"></i> <span class="a11y-label-long">রিডিং </span>গাইড
         </button>
-        <button class="a11y-btn a11y-btn--lang" type="button" aria-label="ভাষা পরিবর্তন করুন">বাংলা<span class="lang-divider" aria-hidden="true"></span>EN</button>
+        <button class="a11y-btn a11y-btn--lang" type="button" aria-label="ভাষা পরিবর্তন করুন (বর্তমান ভাষা বাংলা)"><span class="lang-active">বাংলা</span><span class="lang-divider" aria-hidden="true"></span><span class="lang-inactive">EN</span></button>
       </div>
     </div>
   </div>
@@ -263,8 +265,8 @@
 
               <div class="form-group">
                 <label class="form-label" for="dob">জন্ম তারিখ (খ্রিঃ) <span class="req">*</span></label>
-                <input id="dob" class="input-field" type="date" required />
-                <span class="form-hint">ক্যালেন্ডার থেকে জন্ম তারিখ নির্বাচন করুন</span>
+                <input id="dob" class="input-field" type="date" aria-describedby="dob-hint" title="জন্ম তারিখ (দিন/মাস/বছর)" required />
+                <span id="dob-hint" class="form-hint">ক্যালেন্ডার থেকে নির্বাচন করুন (দিন/মাস/বছর)</span>
               </div>
 
               <div class="form-group">
@@ -322,12 +324,18 @@
           </a>
         </div>
 
-        <div class="card" style="background: var(--gov-green-light); border-color: var(--gov-green-border);">
+        <div class="card" style="background: var(--grad-bg-rg) padding-box, var(--grad-border-rg) border-box;">
           <h3 style="margin: 0 0 6px; font-size: 1rem; color: var(--gov-green-dark);">সহায়তা প্রয়োজন?</h3>
-          <p style="margin: 0 0 8px; font-size: 0.88rem; color: var(--text-primary);">
-            BDRIS হেল্পলাইন: <strong>১৬১৫২</strong><br />
-            জাতীয় তথ্য সেবা: <strong>৩৩৩</strong>
-          </p>
+          <div class="helpline-pills" style="margin-bottom: 10px;">
+            <a href="tel:16152" class="helpline-pill">
+              <i data-lucide="phone" style="width:14px;height:14px" aria-hidden="true"></i>
+              <span>BDRIS: ১৬১৫২</span>
+            </a>
+            <a href="tel:333" class="helpline-pill">
+              <i data-lucide="headphones" style="width:14px;height:14px" aria-hidden="true"></i>
+              <span>জাতীয় সেবা: ৩৩৩</span>
+            </a>
+          </div>
           <p style="margin: 0; font-size: 0.82rem; color: var(--text-secondary);">
             সকাল ৯টা – বিকাল ৫টা (সরকারি ছুটির দিন ব্যতীত)
           </p>
@@ -338,34 +346,79 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-bottom" style="padding-top: 0;">
-        <span>© ২০২৬ জন্ম ও মৃত্যু নিবন্ধন তথ্য ব্যবস্থা (BDRIS) · রেজিস্ট্রার জেনারেলের কার্যালয়</span>
-        <span>হেল্পলাইন: ১৬১৫২ · ৩৩৩</span>
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">রেজিস্ট্রার জেনারেলের কার্যালয়, জন্ম ও মৃত্যু নিবন্ধন</h2>
+          <p style="margin: 0 0 12px; font-size: 0.9rem; line-height: 1.6;">
+            স্থানীয় সরকার বিভাগ, স্থানীয় সরকার, পল্লী উন্নয়ন ও সমবায় মন্ত্রণালয়, গণপ্রজাতন্ত্রী বাংলাদেশ সরকার।
+          </p>
+          <div class="helpline-pills">
+            <a href="tel:16152" class="helpline-pill">
+              <i data-lucide="phone" style="width:14px;height:14px" aria-hidden="true"></i>
+              <span>BDRIS: ১৬১৫২</span>
+            </a>
+            <a href="tel:333" class="helpline-pill">
+              <i data-lucide="headphones" style="width:14px;height:14px" aria-hidden="true"></i>
+              <span>জাতীয় সেবা: ৩৩৩</span>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-title">গুরুত্বপূর্ণ নাগরিক সেবা</h3>
+          <ul class="footer-links">
+            <li><a href="application.html">নতুন জন্ম নিবন্ধন আবেদন</a></li>
+            <li><a href="index.html#quick-verify">আবেদনের বর্তমান অবস্থা</a></li>
+            <li><a href="index.html#quick-verify">সনদ যাচাই (e-Verify)</a></li>
+            <li><a href="index.html#services">তথ্য সংশোধনের আবেদন</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title">নীতিমালা ও যোগাযোগ</h3>
+          <ul class="footer-links">
+            <li><a href="index.html#fees-laws">সরকারি ফি ও নির্দেশিকা</a></li>
+            <li><a href="index.html#fees-laws">অ্যাক্সেসিবিলিটি বিবৃতি</a></li>
+            <li><a href="https://orgbdr.gov.bd">রেজিস্ট্রার জেনারেল ওয়েবসাইট</a></li>
+            <li><a href="https://bangladesh.gov.bd">জাতীয় তথ্য বাতায়ন</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© ২০২৬ জন্ম ও মৃত্যু নিবন্ধন তথ্য ব্যবস্থা (BDRIS) · সর্বস্বত্ব সংরক্ষিত</span>
+        <span>নাগরিকবান্ধব ও প্রবেশগম্য ডিজাইন (WCAG 2.1 AA)</span>
       </div>
     </div>
   </footer>
 
-  <!-- 5-Item Icon-Only Hybrid-Glass Mobile Bottom Navbar (Center Emerald FAB) -->
+  <!-- 5-Item Hybrid-Glass Mobile Bottom Navbar (10px Labels + Center Emerald FAB) -->
   <nav class="mobile-bottom-nav" aria-label="মোবাইল দ্রুত নেভিগেশন">
-    <a href="index.html" class="mobile-bottom-nav__item" aria-label="হোম" title="হোম">
-      <i data-lucide="home" style="width:19px;height:19px" aria-hidden="true"></i>
+    <a href="index.html" class="mobile-bottom-nav__item" aria-label="হোম">
+      <i data-lucide="home" style="width:18px;height:18px" aria-hidden="true"></i>
+      <span class="mobile-bottom-nav__label">হোম</span>
     </a>
-    <a href="index.html#quick-verify" class="mobile-bottom-nav__item" aria-label="সনদ যাচাই" title="সনদ যাচাই">
-      <i data-lucide="shield-check" style="width:19px;height:19px" aria-hidden="true"></i>
+    <a href="index.html#quick-verify" class="mobile-bottom-nav__item" aria-label="সনদ যাচাই">
+      <i data-lucide="shield-check" style="width:18px;height:18px" aria-hidden="true"></i>
+      <span class="mobile-bottom-nav__label">যাচাই</span>
     </a>
-    <a href="application.html" class="mobile-bottom-nav__item mobile-bottom-nav__item--fab is-active" aria-current="page" aria-label="নতুন আবেদন" title="নতুন আবেদন">
+    <a href="application.html" class="mobile-bottom-nav__item mobile-bottom-nav__item--fab is-active" aria-current="page" aria-label="নতুন আবেদন">
       <span class="mobile-bottom-nav__fab-circle" aria-hidden="true">
-        <i data-lucide="file-plus-2" style="width:21px;height:21px"></i>
+        <i data-lucide="file-plus-2" style="width:20px;height:20px"></i>
       </span>
+      <span class="mobile-bottom-nav__label">আবেদন</span>
     </a>
-    <a href="index.html#services" class="mobile-bottom-nav__item" aria-label="তথ্য সংশোধন" title="তথ্য সংশোধন">
-      <i data-lucide="file-edit" style="width:19px;height:19px" aria-hidden="true"></i>
+    <a href="index.html#services" class="mobile-bottom-nav__item" aria-label="তথ্য সংশোধন">
+      <i data-lucide="file-edit" style="width:18px;height:18px" aria-hidden="true"></i>
+      <span class="mobile-bottom-nav__label">সংশোধন</span>
     </a>
-    <a href="index.html#fees-laws" class="mobile-bottom-nav__item" aria-label="সহায়তা ও ফি" title="সহায়তা ও ফি">
-      <i data-lucide="help-circle" style="width:19px;height:19px" aria-hidden="true"></i>
+    <a href="index.html#fees-laws" class="mobile-bottom-nav__item" aria-label="সহায়তা ও ফি">
+      <i data-lucide="help-circle" style="width:18px;height:18px" aria-hidden="true"></i>
+      <span class="mobile-bottom-nav__label">সহায়তা</span>
     </a>
   </nav>
 
+  <div id="proto-toast" class="proto-toast" role="status" aria-live="polite"></div>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="app.js"></script>
 </body>

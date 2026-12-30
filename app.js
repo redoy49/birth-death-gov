@@ -159,4 +159,25 @@
       });
     });
   });
+
+  // 9. Graceful Toast Feedback for Prototype-Only Anchor Links
+  const toastEl = document.getElementById('proto-toast');
+  let toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 3200);
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    const targetId = link.getAttribute('href').slice(1);
+    if (!targetId || document.getElementById(targetId)) return;
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const label = (link.querySelector('.tile__title, .law-item__left')?.textContent || link.textContent || 'এই সেবা').trim();
+      showToast(`"${label}" একটি ডিজাইন প্রোটোটাইপ। মূল সেবা bdris.gov.bd-এ পাওয়া যাবে।`);
+    });
+  });
 })();
