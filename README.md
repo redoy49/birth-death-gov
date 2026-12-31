@@ -67,7 +67,7 @@ birth-death-gov/
 │   ├── 03_InnerPage_Desktop.png         # 1440x2233
 │   ├── 04_InnerPage_Mobile.png          # 780x7446 (2x)
 │   ├── BDRIS_Before_After_Figma_Reference.png
-│   └── BDRIS_UI_Challenge_4Pages.pdf    # 4 labeled pages with PDF bookmarks (2.57 MB)
+│   └── BDRIS_UI_Challenge_4Pages.pdf    # 4 clean pages with PDF bookmarks (2.50 MB)
 ├── skills/
 │   └── gov-web-skill/SKILL.md           # Reusable redesign rules & prompt
 ├── bdris-audit-report.md                # Audit of legacy bdris.gov.bd
