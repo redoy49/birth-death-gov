@@ -58,7 +58,7 @@
 
   --font-bangla: 'Tiro Bangla', 'Noto Sans Bengali', serif;
   --font-ui: 'Inter', 'Tiro Bangla', system-ui, -apple-system, sans-serif;
-  --container-max: 1200px;
+  --container-max: 1340px;
 }
 
 /* Reduced Transparency / Solid Mode (Light Mode Accessibility) */
@@ -250,7 +250,7 @@ body.reading-guide .tile:hover {
   color: var(--gov-green-deep);
   font-family: var(--font-ui);
   font-size: 0.8125rem;
-  max-width: 1240px;
+  max-width: 1368px;
   width: calc(100% - 32px);
   margin: 0 auto;
   border-radius: 0 0 22px 22px;
@@ -420,7 +420,7 @@ body.reading-guide .tile:hover {
   position: sticky;
   top: 10px;
   z-index: 50;
-  max-width: 1240px;
+  max-width: 1368px;
   width: calc(100% - 32px);
   margin: 12px auto 0;
   box-shadow: 0 14px 32px -10px rgba(5, 150, 105, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.92);
