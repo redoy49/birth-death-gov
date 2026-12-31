@@ -1,99 +1,100 @@
-# BDRIS Redesign — জন্ম ও মৃত্যু নিবন্ধন তথ্য ব্যবস্থা
+# BDRIS Redesign (জন্ম ও মৃত্যু নিবন্ধন তথ্য ব্যবস্থা)
 
-A light-mode, accessible, mobile-first redesign of Bangladesh's **Birth & Death Registration Information System** (`https://bdris.gov.bd`), built for the **a2i UI Design Challenge** (`challenge.gov.bd/bn/challenges/uichallenge`).
+A light-mode redesign of Bangladesh's Birth & Death Registration Information System (`https://bdris.gov.bd`), made for the 2026 a2i UI Design Challenge (`challenge.gov.bd/bn/challenges/uichallenge`).
 
-Built with pure **HTML**, **CSS**, and **Vanilla JavaScript** — zero build step, opens directly in any browser, and imports cleanly into Figma for editable frames and 4-page PDF submission.
+It uses plain HTML, CSS, and vanilla JavaScript with no build step or framework. Open the files in a browser, host them anywhere static, or inspect the editable Figma file and 4-page PDF directly.
 
-- **Live Demo (Homepage):** https://bdris-gov.pages.dev
-- **Live Demo (Inner Page):** https://bdris-gov.pages.dev/application
+- Live Homepage: https://bdris-gov.pages.dev
+- Live Inner Page: https://bdris-gov.pages.dev/application
+- Editable Figma File: https://www.figma.com/design/awErpyhjZuJGdsqoHY5TF5
+- 4-Page Submission PDF: [submission/BDRIS_UI_Challenge_4Pages.pdf](submission/BDRIS_UI_Challenge_4Pages.pdf)
 
 ---
 
-## Live Screens
+## Previews
 
-| Homepage — Desktop (`1440px`) | Inner Page — Desktop (`1440px`) |
+| Homepage, Desktop (1440px) | Inner Page, Desktop (1440px) |
 | :---: | :---: |
 | ![Homepage Desktop](assets/previews/home-desktop.png) | ![Inner Page Desktop](assets/previews/inner-desktop.png) |
 
-| Homepage — Mobile (`390px`) | Inner Page — Mobile (`390px`) |
+| Homepage, Mobile (390px) | Inner Page, Mobile (390px) |
 | :---: | :---: |
 | ![Homepage Mobile](assets/previews/home-mobile.png) | ![Inner Page Mobile](assets/previews/inner-mobile.png) |
 
 ---
 
-## What Changed vs. Legacy `bdris.gov.bd`
+## Why I redesigned it
 
-The original portal (`bdris.gov.bd`) left ~80% of the homepage blank, buried all 14 services inside hover-only mega-menus, had two unlabeled competing mobile hamburgers, lacked accessible landmarks, and overflowed horizontally on both desktop and mobile (see full notes in [bdris-audit-report.md](bdris-audit-report.md)).
+When I audited the live `bdris.gov.bd` site, most of the homepage was empty while 14 core services sat buried inside hover menus. Mobile had two unlabeled hamburger icons fighting each other, no accessible landmarks, and horizontal overflow on both desktop and mobile. Full audit notes are in [bdris-audit-report.md](bdris-audit-report.md).
 
-This redesign delivers:
+## What changed
 
-- **2 Pages × 2 Viewports (Zero Horizontal Overflow):**
-  - `index.html` — Task-first Homepage with search, instant certificate/status verification, tabbed Birth/Death service tiles, 3-step visual guide, upfront official fee table, and single-line legal/FAQ pills.
-  - `application.html` — Inner Page (*নতুন জন্ম নিবন্ধন আবেদন ও প্রস্তুতি গাইড*) with a soft grid-lined hero banner (`16:9` `aspect-video` on mobile), 4-step progress stepper, interactive age-tier fee & document checklist (`০–৪৫ দিন`, `৪৫ দিন–৫ বছর`, `৫+ বছর`), accessible form with custom emerald `<select>` chevrons, and a sticky summary card.
-- **Light Mode Only — '71 লাল-সবুজ Civic Palette:**
-  - Soft emerald-to-rose canvas (`#ecfdf5 → #fff1f2 → #f8fafc`) with zero black/dark bars.
-  - Subtle alternating Green → Red and Red → Green hybrid-glass card gradients paired with delicate `1.5px` gradient borders.
-  - Consistent emerald (`#059669`) radios, checkboxes (`accent-color`), active pills, and step badges.
-- **Hybrid Solid-Liquid Glass & Pill Hierarchy:**
-  - Floating `rounded-full` capsule navbar on **Desktop** (`max-width: 1240px`) and compact `48px` `rounded-full` capsule navbar on **Mobile** (`BDRIS` wordmark + circular menu icon).
-  - 5-item icon-only floating bottom navbar with a center elevated emerald FAB on Mobile (`হোম`, `যাচাই`, `আবেদন`, `সংশোধন`, `সহায়তা`).
-  - `rounded-full` buttons, inputs, tabs, chips, and icon badges; `24px` outer panels and `16px` inner cards.
-- **Universal Accessibility (WCAG 2.1 AA+):**
-  - Persistent top accessibility bar: nested pill font scaling (`A- / A / A+`), **সলিড মোড** (`prefers-reduced-transparency` / `body.reduced-transparency`), **রিডিং গাইড**, and `বাংলা | EN` with a thin `1px` divider.
-  - Skip-to-main-content link, `:focus-visible` emerald rings, `forced-colors` support, semantic ARIA attributes, and `accent-color: #059669`.
-  - Bangla typography in **`Tiro Bangla`** paired with **`Inter`** for Latin/numerals.
-  - Crisp **Lucide Icons** (CDN + exact inline SVGs for arrows, `circle-check`, `triangle-alert`, and `<select>` chevrons).
+Two pages across two viewports (`1440px` desktop, `390px` mobile), with zero horizontal overflow:
+
+- `index.html` puts search, certificate/status verification, tabbed Birth (6) and Death (4) service tiles, a 3-step application summary, the official fee chart, and law/FAQ links right on the homepage.
+- `application.html` (*নতুন জন্ম নিবন্ধন আবেদন ও প্রস্তুতি গাইড*) includes a grid-lined pastel banner (`16:9` aspect ratio on mobile), a 4-step progress stepper, an age-tier fee and document checklist (`০-৪৫ দিন`, `৪৫ দিন-৫ বছর`, `৫+ বছর`), an accessible form with emerald `<select>` chevrons, and a sticky summary card on desktop.
+
+Visual system and layout choices:
+
+- Light mode only, using Bangladesh's emerald and red/rose tones (`#059669`, `#047857`, `#065f46`, `#dc2626`, `#e11d48`) over a soft `#ecfdf5` to `#fff1f2` background with no dark bars.
+- Desktop uses a `1340px` content container (`1368px` top utility bar and capsule navbar) so `1440px` screens feel balanced without wide empty sides.
+- Mobile has a compact `48px` pill navbar (`BDRIS` wordmark plus menu button) and a 5-item floating bottom navbar with short `10px` Bangla labels (`হোম`, `যাচাই`, `আবেদন`, `সংশোধন`, `সহায়তা`).
+- Alternating soft green-to-red and red-to-green glass cards with `1.5px` gradient borders, `24px` outer panels, `16px` inner cards, and `rounded-full` buttons, inputs, chips, and badges.
+- Typography pairs `Tiro Bangla` for Bengali text with `Inter` for Latin text and numerals. Icons come from Lucide.
+
+Accessibility features (WCAG 2.1 AA):
+
+- Top utility bar with `A- / A / A+` font scaling, Solid Mode (`body.reduced-transparency` and `prefers-reduced-transparency` to remove blur for low-vision users), Reading Guide, and a `বাংলা | EN` toggle.
+- Skip-to-main-content link, `:focus-visible` emerald focus rings, `forced-colors` rules, `44px+` mobile tap targets, semantic ARIA labels, and `accent-color: #059669` on radios and checkboxes.
 
 ---
 
-## Project Structure
+## Project structure
 
 ```text
 birth-death-gov/
-├── index.html                  # Redesigned Homepage (Desktop & Mobile)
-├── application.html            # Inner Page: New Birth Registration & Guide
-├── styles.css                  # Design tokens, Hybrid Glass, responsive & a11y rules
-├── app.js                      # Font scale, Solid Mode, Reading Guide, tabs, fee calc
+├── index.html                           # Homepage (Desktop & Mobile)
+├── application.html                     # Inner page: new birth registration & guide
+├── styles.css                           # Design tokens, glass layers, responsive & a11y styles
+├── app.js                               # Font scaling, Solid Mode, Reading Guide, tabs, fee calc
 ├── assets/
-│   ├── bdris-logo.png          # Official circular Registrar General seal
-│   ├── hero-illustration.jpg   # Custom text-free civic hero illustration
-│   └── previews/               # README preview PNGs (Desktop & Mobile)
+│   ├── bdris-logo.png                   # Official circular Registrar General seal
+│   ├── hero-illustration.jpg            # Hero illustration
+│   └── previews/                        # README preview images
+├── submission/
+│   ├── 01_Homepage_Desktop.png          # 1440x2653
+│   ├── 02_Homepage_Mobile.png           # 780x10610 (2x)
+│   ├── 03_InnerPage_Desktop.png         # 1440x2233
+│   ├── 04_InnerPage_Mobile.png          # 780x7446 (2x)
+│   ├── BDRIS_Before_After_Figma_Reference.png
+│   └── BDRIS_UI_Challenge_4Pages.pdf    # 4 labeled pages with PDF bookmarks (2.57 MB)
 ├── skills/
-│   └── gov-web-skill/
-│       └── SKILL.md            # Reusable Bangladesh gov redesign skill + Master Prompt
-├── bdris-audit-report.md       # Full live audit of legacy bdris.gov.bd
-└── gov-websites-directory.md   # Directory of 180+ official Bangladesh gov websites
+│   └── gov-web-skill/SKILL.md           # Reusable redesign rules & prompt
+├── bdris-audit-report.md                # Audit of legacy bdris.gov.bd
+└── gov-websites-directory.md            # List of 180+ official Bangladesh gov websites
 ```
 
 ---
 
-## Run Locally
+## Run locally
 
-No dependencies or build step required. Start any static server from the repo root:
+No packages or build tools needed:
 
 ```bash
 python -m http.server 8765
 ```
 
-Then open:
-- Homepage: `http://localhost:8765/index.html`
-- Inner Page: `http://localhost:8765/application.html`
-
-Test Mobile (`390×844`) with browser DevTools (`F12` → `Ctrl + Shift + M`).
+Open `http://localhost:8765/index.html` or `http://localhost:8765/application.html`, and use DevTools (`F12` then `Ctrl + Shift + M`) to check `390x844` mobile layout.
 
 ---
 
-## Reusable Design System Skill
+## Reusable skill
 
-Want to redesign another Bangladesh government portal with the exact same visual system, accessibility controls, icons, and layout polish?
+If you want to apply the same color tokens, glass card rules, Lucide icons, accessibility bar, and mobile layout to another Bangladesh government site, check [skills/gov-web-skill/SKILL.md](skills/gov-web-skill/SKILL.md). It includes the full spec and a copy-paste prompt.
 
-Read [skills/gov-web-skill/SKILL.md](skills/gov-web-skill/SKILL.md) — it documents every color token, CSS pattern, icon path, mobile rule, QA check, and includes a **ready-to-paste Master Prompt**.
+## Links
 
----
-
-## References
-
-- Target portal: `https://bdris.gov.bd`
-- Registrar General portal: `https://orgbdr.gov.bd`
-- Competition brief: `https://challenge.gov.bd/bn/challenges/uichallenge`
-- Hybrid Glass inspiration: `https://github.com/redoy49/modern-glass`
+- Original site: https://bdris.gov.bd
+- Registrar General portal: https://orgbdr.gov.bd
+- Competition page: https://challenge.gov.bd/bn/challenges/uichallenge
+- Glass component reference: https://github.com/redoy49/modern-glass
